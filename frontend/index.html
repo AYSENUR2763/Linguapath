@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaPath — İngilizce A1–A2 Öğrenme Platformu</title>
+  <meta
+    name="description"
+    content="LinguaPath ile İngilizce A1 ve A2 seviyelerinde kelime kartları, gramer alıştırmaları, quizler, okuma ve dinleme etkinlikleriyle adım adım öğrenin."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe atla</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="LinguaPath Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="9" fill="currentColor" />
+            <path
+              d="M9 21.5V10.5C9 9.67 9.67 9 10.5 9H13.5C15.99 9 18 11.01 18 13.5C18 15.99 15.99 18 13.5 18H11.5V21.5M18.5 22H23M18.5 18H22"
+              stroke="#FFFFFF"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>LinguaPath</strong>
+          <small>İngilizce A1–A2</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Ana gezinme">
+        <ul class="nav-list">
+          <li><a href="#features">Modüller</a></li>
+          <li><a href="#curriculum">Müfredat</a></li>
+          <li><a href="#flashcard-demo">Kelime Kartı</a></li>
+          <li><a href="#quiz-demo">Hızlı Quiz</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" data-open-auth="login">Giriş Yap</button>
+        <button type="button" class="btn btn-primary" data-open-auth="register">Ücretsiz Başla</button>
+      </div>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Menüyü aç veya kapat"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobil gezinme">
+        <ul class="mobile-nav-list">
+          <li><a href="#features">Modüller</a></li>
+          <li><a href="#curriculum">Müfredat</a></li>
+          <li><a href="#flashcard-demo">Kelime Kartı</a></li>
+          <li><a href="#quiz-demo">Hızlı Quiz</a></li>
+        </ul>
+        <div class="mobile-auth-actions">
+          <button type="button" class="btn btn-ghost btn-full" data-open-auth="login">Giriş Yap</button>
+          <button type="button" class="btn btn-primary btn-full" data-open-auth="register">Ücretsiz Başla</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Hedef Dil: İngilizce • Seviye: A1–A2
+          </div>
+          <h1 id="hero-title">
+            İngilizceyi adım adım, <span>uygulayarak</span> öğren.
+          </h1>
+          <p class="hero-subtitle">
+            LinguaPath; seviye odaklı dersleri, kişisel kelime defterini, gramer alıştırmalarını,
+            okuma-dinleme etkinliklerini ve ilerleme takibini tek bir sade öğrenme yolunda birleştirir.
+          </p>
+
+          <div class="hero-level-picker" role="group" aria-label="Seviye seçimi">
+            <span class="picker-label">Başlangıç seviyeni seç:</span>
+            <div class="segmented-control">
+              <button
+                type="button"
+                class="segment-btn is-active"
+                data-level-select="A1"
+                aria-pressed="true"
+              >
+                A1 Başlangıç
+              </button>
+              <button
+                type="button"
+                class="segment-btn"
+                data-level-select="A2"
+                aria-pressed="false"
+              >
+                A2 Temel
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#curriculum">Dersleri Keşfet</a>
+            <a class="btn btn-secondary btn-lg" href="#flashcard-demo">Kelime Kartını Dene</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Hedef Seviye</dt>
+              <dd>A1 &amp; A2</dd>
+            </div>
+            <div>
+              <dt>Çalışma Modülü</dt>
+              <dd>6 Temel Alan</dd>
+            </div>
+            <div>
+              <dt>İlerleme Kaydı</dt>
+              <dd id="hero-completed-stat">0 / 8 Ders</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-panel" aria-label="Öğrenme yolu önizlemesi">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <span class="badge badge-teal" id="preview-level-badge">İngilizce • A1</span>
+                <h2 class="panel-title" id="preview-path-title">Günlük Hayatta Temel İletişim</h2>
+              </div>
+              <span class="streak-pill" title="Günlük hedef">
+                <span aria-hidden="true">✦</span> Günlük Hedef
+              </span>
+            </div>
+
+            <div class="progress-block">
+              <div class="progress-meta">
+                <span>Seviye İlerlemesi</span>
+                <strong id="preview-progress-label">%0 tamamlandı</strong>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="preview-progress-bar">
+                <div class="progress-fill" id="preview-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="mini-steps" id="preview-unit-list">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div class="panel-footer">
+              <span class="panel-note">İlerlemen tarayıcında otomatik olarak saklanır.</span>
+              <a href="#quiz-demo" class="text-link">Hızlı Quiz Çöz →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Modules Section -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">MVP Öğrenme Modülleri</span>
+          <h2 id="features-title">Tek platformda bütüncül dil pratiği</h2>
+          <p>
+            Kelime ezberlemekten gramer quizlerine, okuma parçalarından dinleme alıştırmalarına kadar
+            ihtiyacın olan tüm temel adımlar.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon icon-teal" aria-hidden="true">Aa</div>
+            <h3>Kelime Kartları &amp; Defter</h3>
+            <p>
+              Her kelimenin Türkçe karşılığını ve örnek cümlesini gör; beğendiklerini kişisel kelime
+              defterine ekle.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-amber" aria-hidden="true">§</div>
+            <h3>Gramer Anlatımları</h3>
+            <p>
+              A1–A2 konularını sade Türkçe açıklamalar, günlük örnekler ve etkileşimli alıştırmalarla
+              pekiştir.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-indigo" aria-hidden="true">✓</div>
+            <h3>Anlık Geri Bildirimli Quiz</h3>
+            <p>
+              Soruları çözdükçe doğru-yanlış kontrolü, yanlış cevap açıklaması ve anında puan özeti al.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-emerald" aria-hidden="true">📖</div>
+            <h3>Okuma Etkinlikleri</h3>
+            <p>
+              Seviyene uygun kısa metinleri oku, bağlam içinde yeni kelimeler keşfet ve anlama sorularını
+              yanıtla.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-rose" aria-hidden="true">♪</div>
+            <h3>Dinleme Çalışmaları</h3>
+            <p>
+              Kısa diyaloglar ve sesli örneklerle kulak aşinalığı kazan, dinlediğini anlama becerini ölç.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-slate" aria-hidden="true">◔</div>
+            <h3>Kişisel İlerleme Takibi</h3>
+            <p>
+              Tamamladığın dersleri, quiz sonuçlarını ve günlük hedeflerini öğrenci panelinden takip et.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Explorer Section -->
+    <section class="section section-alt" id="curriculum" aria-labelledby="curriculum-title">
+      <div class="container">
+        <div class="curriculum-header">
+          <div class="section-heading left-aligned">
+            <span class="section-kicker">İngilizce Müfredatı</span>
+            <h2 id="curriculum-title">A1 ve A2 Seviye Ders Önizlemesi</h2>
+            <p>
+              Seviyeni seçerek örnek üniteleri incele ve tamamladığın dersleri işaretleyerek ilerlemeni test et.
+            </p>
+          </div>
+
+          <div class="segmented-control" role="tablist" aria-label="Müfredat seviyesi">
+            <button
+              type="button"
+              role="tab"
+              class="segment-btn is-active"
+              data-level-tab="A1"
+              aria-selected="true"
+            >
+              A1 Başlangıç (4 Ders)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="segment-btn"
+              data-level-tab="A2"
+              aria-selected="false"
+            >
+              A2 Temel (4 Ders)
+            </button>
+          </div>
+        </div>
+
+        <div class="lessons-grid" id="lessons-grid" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Flashcard & Vocabulary Notebook Demo -->
+    <section class="section" id="flashcard-demo" aria-labelledby="flashcard-title">
+      <div class="container demo-split">
+        <div class="demo-column">
+          <div class="section-heading left-aligned">
+            <span class="section-kicker">Etkileşimli Önizleme</span>
+            <h2 id="flashcard-title">Kelime Kartı ve Kişisel Defter</h2>
+            <p>
+              Karta tıklayarak Türkçe karşılığını ve örnek cümleyi çevir. Öğrenmek istediğin kelimeleri sağdaki
+              kişisel defterine ekleyebilirsin.
+            </p>
+          </div>
+
+          <div class="flashcard-stage">
+            <div
+              class="flashcard"
+              id="flashcard"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-label="Kelime kartını çevirmek için tıklayın veya Enter tuşuna basın"
+            >
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="card-top-row">
+                    <span class="badge badge-teal" id="card-level">A1</span>
+                    <span class="card-hint">Çevirmek için tıkla ↻</span>
+                  </div>
+                  <div class="card-main">
+                    <p class="word-en" id="card-word">morning</p>
+                    <p class="word-ipa" id="card-ipa">/ˈmɔːrnɪŋ/</p>
+                  </div>
+                  <div class="card-bottom-row">
+                    <span class="word-category" id="card-category">Günlük Yaşam</span>
+                  </div>
+                </div>
+
+                <div class="flashcard-face flashcard-back">
+                  <div class="card-top-row">
+                    <span class="badge badge-amber">Türkçe Karşılık</span>
+                    <span class="card-hint">Ön yüze dön ↻</span>
+                  </div>
+                  <div class="card-main">
+                    <p class="word-tr" id="card-meaning">sabah</p>
+                    <p class="word-example" id="card-example">"I drink tea every morning."</p>
+                    <p class="word-example-tr" id="card-example-tr">Her sabah çay içerim.</p>
+                  </div>
+                  <div class="card-bottom-row">
+                    <span class="word-category">Örnek Cümleli Kart</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-controls">
+              <button type="button" class="btn btn-secondary" id="prev-card-btn">← Önceki</button>
+              <button type="button" class="btn btn-ghost" id="speak-card-btn" title="İngilizce telaffuzu dinle">
+                🔊 Dinle
+              </button>
+              <button type="button" class="btn btn-primary" id="save-word-btn">
+                + Deftere Ekle
+              </button>
+              <button type="button" class="btn btn-secondary" id="next-card-btn">Sonraki →</button>
+            </div>
+            <p class="sr-status" id="flashcard-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <aside class="notebook-card" aria-labelledby="notebook-title">
+          <div class="notebook-header">
+            <div>
+              <h3 id="notebook-title">Kişisel Kelime Defterim</h3>
+              <p>Seçtiğin kelimeler burada saklanır.</p>
+            </div>
+            <span class="count-pill" id="notebook-count">0 kelime</span>
+          </div>
+
+          <ul class="notebook-list" id="notebook-list" aria-live="polite">
+            <!-- Populated dynamically by app.js -->
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Quick Quiz Demo -->
+    <section class="section section-alt" id="quiz-demo" aria-labelledby="quiz-title">
+      <div class="container quiz-container">
+        <div class="section-heading">
+          <span class="section-kicker">Gramer &amp; Quiz Denemesi</span>
+          <h2 id="quiz-title">Bilgini 3 soruda test et</h2>
+          <p>Her cevaptan sonra doğru-yanlış kontrolü ve kısa gramer açıklaması gösterilir.</p>
+        </div>
+
+        <div class="quiz-card" id="quiz-card">
+          <div class="quiz-topbar">
+            <span class="badge badge-indigo" id="quiz-progress-text">Soru 1 / 3</span>
+            <span class="quiz-score" id="quiz-score-text">Puan: 0</span>
+          </div>
+
+          <div id="quiz-body">
+            <h3 class="quiz-question" id="quiz-question">Yükleniyor...</h3>
+            <div class="quiz-options" id="quiz-options" role="radiogroup" aria-labelledby="quiz-question"></div>
+            <div class="quiz-feedback" id="quiz-feedback" hidden aria-live="polite"></div>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" hidden>
+                Sonraki Soru →
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-result" class="quiz-result" hidden>
+            <h3>Quiz Tamamlandı!</h3>
+            <p class="result-summary" id="quiz-result-summary"></p>
+            <button type="button" class="btn btn-primary" id="quiz-restart-btn">Tekrar Çöz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section cta-section" aria-labelledby="cta-title">
+      <div class="container cta-box">
+        <div>
+          <h2 id="cta-title">İngilizce öğrenme yolunu bugün başlat</h2>
+          <p>
+            A1 seviyesinden başlayarak düzenli kelime pratiği, gramer alıştırmaları ve ilerleme takibiyle
+            hedefine ulaş.
+          </p>
+        </div>
+        <div class="cta-buttons">
+          <button type="button" class="btn btn-primary btn-lg" data-open-auth="register">
+            Hesap Oluştur
+          </button>
+          <a class="btn btn-secondary btn-lg" href="#top">Yukarı Dön</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>LinguaPath</strong>
+        <p>İngilizce A1–A2 odaklı web tabanlı dil öğrenme platformu — Başlangıç Sürümü (Sprint 1).</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Modüller</a>
+        <a href="#curriculum">Müfredat</a>
+        <a href="#flashcard-demo">Kelime Kartı</a>
+        <a href="#quiz-demo">Hızlı Quiz</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Prototype Modal -->
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-teal">Başlangıç Önizlemesi</span>
+          <h2 id="auth-modal-title">LinguaPath Hesabı</h2>
+        </div>
+        <button type="button" class="icon-close" id="close-auth-btn" aria-label="Pencereyi kapat">
+          ✕
+        </button>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Hesap işlemi">
+        <button type="button" role="tab" class="auth-tab is-active" data-auth-mode="register" aria-selected="true">
+          Kayıt Ol
+        </button>
+        <button type="button" role="tab" class="auth-tab" data-auth-mode="login" aria-selected="false">
+          Giriş Yap
+        </button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="form-field" id="name-field">
+          <label for="auth-name">Ad Soyad</label>
+          <input
+            type="text"
+            id="auth-name"
+            name="name"
+            placeholder="Örn. Ayşe Yılmaz"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="auth-email">E-posta Adresi</label>
+          <input
+            type="email"
+            id="auth-email"
+            name="email"
+            placeholder="ornek@linguapath.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="auth-password">Parola</label>
+          <input
+            type="password"
+            id="auth-password"
+            name="password"
+            placeholder="En az 6 karakter"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+
+        <div class="form-field" id="level-field">
+          <label for="auth-level">Başlangıç Seviyesi</label>
+          <select id="auth-level" name="level">
+            <option value="A1">İngilizce — A1 (Başlangıç)</option>
+            <option value="A2">İngilizce — A2 (Temel)</option>
+          </select>
+        </div>
+
+        <div class="form-feedback" id="auth-feedback" hidden aria-live="polite"></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">
+          Ücretsiz Hesap Oluştur
+        </button>
+        <p class="form-note">
+          Not: Bu başlangıç sayfasında yalnızca arayüz doğrulaması yapılır; gerçek kimlik doğrulama
+          backend aşamasında bağlanacaktır.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
